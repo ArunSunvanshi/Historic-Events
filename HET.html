@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historical Events Explorer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== GLOBAL STYLES ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: white;
+      color: #2c3e50;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* ===== NAVBAR ===== */
+    header {
+      background: rgba(10, 10, 10, 0.6);
+      backdrop-filter: blur(10px);
+      padding: 18px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      transition: background 0.3s ease-in-out, padding 0.3s;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    header.scrolled {
+      background: rgba(10, 10, 10, 0.85);
+      padding: 12px 60px;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #f8f9fa;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      margin: 0 20px;
+      text-decoration: none;
+      color: #f8f9fa;
+      font-weight: 500;
+      font-size: 1.05rem;
+      font-family: 'Times New Roman', Times, serif;
+      transition: color 0.3s ease, transform 0.2s;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+      transform: scale(1.1);
+    }
+
+    .user-info {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      color: whitesmoke;
+    }
+
+    .logout-btn {
+      background: linear-gradient(45deg, #ff4b2b, #ff416c);
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      padding: 8px 20px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .logout-btn:hover {
+      opacity: 0.85;
+      transform: scale(1.05);
+    }
+
+    /* ===== SLIDESHOW ===== */
+    .slideshow-container {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1.8s ease-in-out;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .slide h1 {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #f8f9fa;
+      margin-left: 60px;
+      margin-top: 18%;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+      position: relative;
+      z-index: 2;
+    }
+
+    .slide .id {
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      color: #f2f6fa;
+      width: 800px;
+      margin-left: 60px;
+      margin-top: 20px;
+      padding: 18px 24px;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 18px;
+      line-height: 1.6;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ===== SECTION STYLES ===== */
+    .wide-section {
+      width: 100%;
+      max-width: 2000px;
+      margin: 10px auto;
+      border-radius: 20px;
+      padding: 70px 90px;
+      text-align: center;
+    }
+
+    .wide-section h2 {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 2.5rem;
+      color: #0c5d52;
+      margin-bottom: 30px;
+    }
+
+    .wide-section p {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #555;
+      margin-top: 30px;
+    }
+
+    .wide-section img {
+      width: 100%;
+      max-width: 1100px;
+      height: 550px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin: 40px 0;
+    }
+
+    /* ===== SEARCH ===== */
+    .search-section {
+      display: flex;
+      justify-content: center;
+      margin-top: 100px;
+    }
+
+    .search-container {
+      font-family: 'Times New Roman', Times, serif;
+      width: 100%;
+      max-width: 1550px;
+      background: #fff;
+      border-radius: 25px;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .search-box {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .search-box input,
+    .search-box button {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 16px;
+      padding: 15px 25px;
+      border-radius: 35px;
+      border: 1px solid #ccc;
+    }
+
+    .search-btn {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .search-btn:hover {
+      background: #0f5fc4;
+      transform: scale(1.05);
+    }
+
+    .clear-btn {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .clear-btn:hover {
+      background: #c0392b;
+      transform: scale(1.05);
+    }
+
+    /* ===== EVENTS GRID ===== */
+    #events {
+      display: none;
+      width: 90%;
+      margin: 70px auto;
+      text-align: center;
+    }
+
+    #dateHeader {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #0a5c52;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    #eventsList {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 10px;
+    }
+
+    .event {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: left;
+    }
+
+    .event:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .event img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .year {
+      font-weight: bold;
+      color: #1a8276;
+      font-size: 1.1rem;
+    }
+
+    .text {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-top: 8px;
+      color: #333;
+    }
+
+    .wiki-summary {
+      margin-top: 8px;
+      color: #555;
+      line-height: 1.4;
+      font-size: 0.95rem;
+    }
+
+    .event a {
+      color: #1a73e8;
+      text-decoration: none;
+    }
+
+    .event a:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      font-family: 'Times New Roman', Times, serif;
+      background-color: #1e2a38;
+      color: white;
+      text-align: center;
+      padding: 35px 10px;
+      font-size: 0.95rem;
+    }
+
+    /* ===== RESPONSIVE MEDIA QUERIES ===== */
+    @media (max-width: 1024px) {
+      .slide h1 {
+        font-size: 36px;
+        margin-left: 30px;
+      }
+
+      .slide .id {
+        width: 90%;
+        margin-left: 30px;
+        font-size: 16px;
+      }
+
+      .wide-section {
+        padding: 50px 40px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #eventsList {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+      }
+
+      .slide h1 {
+        font-size: 28px;
+        margin-left: 20px;
+      }
+
+      .slide .id {
+        width: 95%;
+        margin-left: 10px;
+        font-size: 15px;
+        padding: 12px 18px;
+      }
+
+      .wide-section img {
+        height: auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #eventsList {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .slide h1 {
+        font-size: 22px;
+        margin-left: 10px;
+      }
+
+      .slide .id {
+        font-size: 14px;
+        padding: 10px 15px;
+      }
+
+      .search-box input,
+      .search-box button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header id="navbar">
+    <div class="logo">Historic Events</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#world-events">World Events</a>
+    </nav>
+    <!-- <div class="user-info">
+      <span id="username-display"></span>
+      <form action="auth.php" method="GET">
+        <input type="hidden" name="logout" value="true">
+        <button type="submit" class="logout-btn" id="logoutBtn">Logout</button>
+      </form>
+    </div> -->
+  </header>
+
+  <!-- Slideshow -->
+  <section id="home" class="slideshow-container">
+    <div class="slide active" style="background-image: url('1.jpg');">
+      <h1>Great Wall of China</h1>
+      <p class="id">The image of the Great Wall of China captures a striking view of this iconic structure winding
+        its way across a rugged, green mountainous landscape, with watchtowers punctuating its length at regular
+        intervals.
+        The wall, constructed primarily during the Ming Dynasty (1368–1644), stretches over 21,000 kilometers and was
+        built to protect Chinese states from nomadic groups like the Mongols, showcasing an impressive feat of ancient
+        engineering.
+        The scene is bathed in the warm, golden hues of a sunset or sunrise, casting a soft glow over the weathered
+        stone and the lush hills, with distant blue mountains adding depth to the horizon. Vegetation clings to the
+        wall's base, highlighting its age and natural integration into the terrain, while the expansive and serene
+        atmosphere underscores its historical significance as an enduring symbol of China's heritage.</p>
+    </div>
+    <div class="slide" style="background-image: url('2.jpg');">
+      <h1>Taj Mahal</h1>
+      <p class="id">The Taj Mahal is one of the most beautiful and famous monuments in the world, located in Agra,
+        India. It was built by the Mughal Emperor Shah Jahan in memory of his beloved wife Mumtaz Mahal, who died in
+        1631.
+        The construction of the Taj Mahal began in 1632 and was completed in 1653, taking around 22 years and
+        thousands of workers to finish.
+        Made entirely of white marble, the monument is an excellent example of Mughal architecture, combining elements
+        of Persian, Islamic, and Indian styles.
+        The Taj Mahal complex includes a magnificent central dome, four minarets, a beautiful garden, a reflecting
+        pool, and a mosque.
+        The marble walls are decorated with intricate carvings and inlaid with precious stones, making it a
+        masterpiece of art and craftsmanship.
+        The Taj Mahal is not only a symbol of eternal love but also a UNESCO World Heritage Site, attracting millions
+        of visitors from around the world every year.
+        It stands as a timeless reminder of India’s rich history, architectural brilliance, and the power of love.</p>
+    </div>
+    <div class="slide" style="background-image: url('3.jpg');">
+      <h1>Stonehenge</h1>
+      <p class="id">Stonehenge is one of the most mysterious and famous prehistoric monuments in the world, located
+        in Wiltshire, England.
+        It is a circle of massive standing stones, each around 13 feet high and 7 feet wide, weighing up to 25 tons.
+        Archaeologists believe that Stonehenge was built between 3000 BCE and 2000 BCE, making it over 4,000 years
+        old.
+        The exact purpose of Stonehenge remains unknown, but it is thought to have been used for religious ceremonies,
+        burials, and possibly as an ancient astronomical observatory, since the stones are aligned with the sunrise on
+        the summer solstice.
+        The monument was constructed in several stages, using stones transported from long distances — some from as
+        far as Wales, about 150 miles away.
+        How ancient people managed to move and arrange these huge stones without modern tools is still a mystery that
+        fascinates scientists and historians today.
+        Stonehenge is now a UNESCO World Heritage Site and attracts visitors from all over the world, standing as a
+        symbol of ancient human ingenuity and spiritual belief.</p>
+    </div>
+    <div class="slide" style="background-image: url('4.jpg');">
+      <h1>Colosseum</h1>
+      <p class="id">The Colosseum, also known as the Flavian Amphitheatre, is an ancient and iconic monument located
+        in the heart of Rome, Italy.
+        It was built during the reign of the Flavian emperors, with construction beginning under Emperor Vespasian in
+        AD 72 and completed by his son Titus in AD 80.
+        Made primarily of stone and concrete, the Colosseum is the largest amphitheater ever built, capable of holding
+        around 50,000 to 80,000 spectators.
+        It was used for gladiatorial contests, animal hunts, public spectacles, and even mock naval battles.
+        The Colosseum’s architectural design, with its complex system of arches, corridors, and underground chambers,
+        demonstrates the advanced engineering skills of ancient Rome.
+        Despite suffering damage from earthquakes and stone theft over the centuries, much of its structure still
+        stands today.
+        It remains a powerful symbol of Roman history, architecture, and culture, and is one of the most popular
+        tourist attractions in the world.
+        In 1980, it was declared a UNESCO World Heritage Site, preserving its legacy as one of the greatest
+        architectural wonders of ancient times.</p>
+    </div>
+  </section>
+
+  <section id="about" class="wide-section">
+    <h2>About Our Mission</h2>
+    <img src="E.jpg" alt="History background">
+    <p>Our mission of <strong>Historical Events Explorer</strong> is to preserve and illuminate the legacy of humanity’s
+      journey through time, fostering a deeper understanding of how the past shapes the present and guides the future.
+      By exploring the struggles, triumphs, and transformations that have defined civilizations, we aim to inspire
+      reflection, empathy, and awareness.
+      Through the study and remembrance of history, we seek to promote unity, peace, and progress, ensuring that the
+      lessons of yesterday become the wisdom that lights the path forward for generations to come.</p>
+  </section>
+
+  <section id="world-events" class="search-section">
+    <div class="search-container">
+      <h2 style="font-size:40px;">Search Historical Events</h2>
+      <div class="search-box">
+        <input type="text" id="nameSearch" placeholder="Search by Name" />
+        <input type="date" id="dateSearch" />
+        <button id="nameSearchBtn" class="search-btn">Search</button>
+        <button id="clearBtn" class="clear-btn">Clear</button>
+      </div>
+      <p id="searchError" style="color:red;display:none;"></p>
+    </div>
+  </section>
+
+  <section id="events">
+    <h2 id="dateHeader"></h2>
+    <div id="eventsList"></div>
+  </section>
+
+  <footer>© 2025 Historical Events Explorer. All rights reserved.</footer>
+
+  <script>
+    // ✅ Session check
+      // fetch('get_user.php')
+      // .then(res => res.json())
+      // .then(data => {
+      //   if (data.logged_in) {
+      //     document.getElementById('username-display').textContent = data.username;
+      //   } else {
+      //     window.location.href = 'login.html';
+      //   }
+      // })
+      // .catch(() => {
+      //   alert("Unable to verify session. Please log in again.");
+      //   window.location.href = 'login.html';
+      // });
+
+    // ✅ Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ✅ Slideshow
+    const slides = document.querySelectorAll('.slide');
+    let index = 0;
+    setInterval(() => {
+      slides[index].classList.remove('active');
+      index = (index + 1) % slides.length;
+      slides[index].classList.add('active');
+    }, 5000);
+
+    // ✅ Historical Event Search
+    const els = {
+      name: document.getElementById('nameSearch'),
+      date: document.getElementById('dateSearch'),
+      error: document.getElementById('searchError'),
+      list: document.getElementById('eventsList'),
+      header: document.getElementById('dateHeader'),
+      section: document.getElementById('events')
+    };
+
+    const wikiCache = new Map();
+
+    function showSpinner(msg = "Loading...") {
+      els.list.innerHTML = `<div style="text-align:center;margin:30px;">
+      <div style="border:6px solid #f3f3f3;border-top:6px solid #1a8276;border-radius:50%;width:40px;height:40px;animation:spin 1s linear infinite;margin:auto;"></div>
+      <p style="color:#1a8276;margin-top:10px;">${msg}</p>
+      <style>@keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}</style></div>`;
+      els.section.style.display = "block";
+    }
+
+    async function fetchHistoricalEvents(m, d) {
+      try {
+        const res = await fetch(`https://history.muffinlabs.com/date/${m}/${d}`);
+        const data = await res.json();
+        return data.data.Events || [];
+      } catch {
+        return [];
+      }
+    }
+
+    async function fetchWikipediaData(query) {
+      if (wikiCache.has(query)) return wikiCache.get(query);
+      try {
+        const s = await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&format=json&origin=*`);
+        const data = await s.json();
+        if (!data.query.search.length) return { summary: "", image: "" };
+        const pid = data.query.search[0].pageid;
+        const [extract, image] = await Promise.all([
+          fetch(`https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exintro&explaintext&pageids=${pid}&format=json&origin=*`),
+          fetch(`https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&piprop=thumbnail&pithumbsize=300&pageids=${pid}&format=json&origin=*`)
+        ]);
+        const eData = await extract.json();
+        const iData = await image.json();
+        const summary = eData.query.pages[pid].extract || "";
+        const img = iData.query.pages[pid].thumbnail?.source || "";
+        const result = { summary: summary.slice(0, 250) + (summary.length > 250 ? "..." : ""), image: img };
+        wikiCache.set(query, result);
+        return result;
+      } catch {
+        return { summary: "", image: "" };
+      }
+    }
+
+    async function displayEvents(events, title) {
+      els.header.textContent = title;
+      els.section.style.display = "block";
+      if (!events.length) {
+        els.list.innerHTML = "<p>No events found.</p>";
+        return;
+      }
+      els.list.innerHTML = "";
+      for (const e of events.slice(0, 15)) {
+        const wiki = await fetchWikipediaData(e.text);
+        const div = document.createElement("div");
+        div.className = "event";
+        div.innerHTML = `
+        ${wiki.image ? `<img src="${wiki.image}" alt="${e.text}">` : ""}
+        <div class="year">${e.year}</div>
+        <div class="text">${e.text}</div>
+        ${wiki.summary ? `<div class="wiki-summary">${wiki.summary}</div>` : ""}
+        ${e.links?.length ? `<div>Learn more: ${e.links.map(l => `<a href="${l.link}" target="_blank">${l.title}</a>`).join(", ")}</div>` : ""}
+      `;
+        els.list.appendChild(div);
+      }
+    }
+
+    // ✅ Load today's events
+    window.addEventListener("DOMContentLoaded", async () => {
+      const today = new Date();
+      const events = await fetchHistoricalEvents(today.getMonth() + 1, today.getDate());
+      await displayEvents(events, `Historical Events on ${today.toDateString()}`);
+    });
+
+    // ✅ Search handler
+    document.getElementById("nameSearchBtn").addEventListener("click", async () => {
+      const q = els.name.value.trim(), d = els.date.value;
+      if (!q && !d) {
+        els.error.textContent = "Please enter a name or date.";
+        els.error.style.display = "block";
+        return;
+      }
+      els.error.style.display = "none";
+      showSpinner("Searching...");
+      let events = [];
+      if (d) {
+        const date = new Date(d);
+        events = await fetchHistoricalEvents(date.getMonth() + 1, date.getDate());
+        if (q) events = events.filter(ev => ev.text.toLowerCase().includes(q.toLowerCase()));
+      } else {
+        const sampleDays = [1, 7, 14, 21, 28];
+        for (let m = 1; m <= 12; m++) {
+          for (let day of sampleDays) {
+            const ev = await fetchHistoricalEvents(m, day);
+            events.push(...ev.filter(e => e.text.toLowerCase().includes(q.toLowerCase())));
+          }
+        }
+      }
+      await displayEvents(events, `Results for "${q || d}"`);
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      els.name.value = "";
+      els.date.value = "";
+      els.list.innerHTML = "";
+      els.header.textContent = "";
+      els.section.style.display = "none";
+    });
+  </script>
+</body>
+
+</html>

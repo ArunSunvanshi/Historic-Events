@@ -1,0 +1,221 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up</title>
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary-color: #5b648a;
+        --secondary-color: #f7a9a8;
+        --accent-color: #fedcb0;
+        --base-color: #fff3f0;
+        --black: #000000;
+        --white: #ffffff;
+        --gray: #efefef;
+        --gray-2: #757575;
+      }
+/* 
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&display=swap"); */
+
+      * {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .container {
+        position: relative;
+        min-height: 100vh;
+        overflow: hidden;
+      }
+
+      .container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: 300vw;
+        transform: translate(35%, 0);
+        background-image: linear-gradient(
+          -45deg,
+          var(--primary-color) 0%,
+          var(--secondary-color) 33%,
+          var(--accent-color) 66%,
+          var(--base-color) 100%
+        );
+        transition: 1s ease-in-out;
+        z-index: 1;
+        border-bottom-right-radius: max(50vw, 50vh);
+        border-top-left-radius: max(50vw, 50vh);
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 5px 15px;
+      }
+
+      .form-wrapper {
+        position: relative;
+        z-index: 2;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .form {
+        padding: 2rem;
+        background-color: var(--white);
+        border-radius: 1.5rem;
+        width: 100%;
+        max-width: 28rem;
+        box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+        transform: scale(1);
+        transition: 0.5s ease-in-out;
+      }
+
+      h2 {
+        text-align: center;
+        color: var(--primary-color);
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .input-group {
+        position: relative;
+        width: 100%;
+        margin: 1rem 0;
+      }
+
+      .input-group i {
+        position: absolute;
+        top: 50%;
+        left: 1rem;
+        transform: translateY(-50%);
+        font-size: 1.4rem;
+        color: var(--gray-2);
+      }
+
+      .input-group input {
+        width: 100%;
+        padding: 1rem 3rem;
+        font-size: 1rem;
+        background-color: var(--gray);
+        border-radius: 25px;
+        border: 0.125rem solid var(--white);
+        outline: none;
+        font-family: "Times New Roman", Times, serif;
+      }
+
+      .input-group input:focus {
+        border: 0.125rem solid var(--primary-color);
+      }
+
+      button {
+        cursor: pointer;
+        width: 100%;
+        padding: 0.8rem 0;
+        border-radius: 25px;
+        border: none;
+        background-color: var(--primary-color);
+        color: var(--white);
+        font-size: 1.2rem;
+        font-family: "Times New Roman", Times, serif;
+        outline: none;
+        transition: 0.3s ease;
+      }
+
+      button:hover {
+        background-color: var(--secondary-color);
+        color: var(--black);
+      }
+
+      p {
+        font-family: 'Times New Roman', Times, serif;
+        margin-top: 1rem;
+        font-size: 0.9rem;
+        color: #555;
+        text-align: center;
+      }
+
+      a {
+        font-family: 'Times New Roman', Times, serif;
+        color: var(--primary-color);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 480px) {
+        .form {
+          margin: 0 1rem;
+          padding: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="form-wrapper">
+        <form class="form" action="auth.php" method="post">
+          <h2>Create Account</h2>
+          <div class="input-group">
+            <i class="bx bxs-user"></i>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="Username"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <i class="bx bx-mail-send"></i>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Email Address"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <i class="bx bxs-lock-alt"></i>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Password"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <i class="bx bxs-lock-alt"></i>
+            <input
+              type="password"
+              id="confirm-password"
+              name="confirm-password"
+              placeholder="Confirm Password"
+              required
+            />
+          </div>
+          <button type="submit" name="signup">Sign Up</button>
+          <p>Already have an account? <a href="login.html">Log In</a></p>
+        </form>
+      </div>
+    </div>
+  </body>
+</html> -->
